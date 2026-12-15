@@ -11,7 +11,7 @@
 [![Electron](https://img.shields.io/badge/Electron-45-47848F?style=for-the-badge&logo=electron)](https://www.electronjs.org/)
 [![Licencia](https://img.shields.io/badge/licencia-MIT-ffd54a?style=for-the-badge)](LICENSE)
 
-[⬇️ Descargar](https://github.com/dantesj2004-blip/rani-gotchi-lite/releases/latest) · [📖 Guía de juego](docs/GUIA-DE-JUEGO.md) · [🖼️ Capturas](#-capturas) · [🛠️ Instalación](#-instalación)
+[⬇️ Descargar](https://github.com/dantesj2004-blip/rani-gotchi-lite/releases/latest) · [📖 Guía de juego](docs/GUIA-DE-JUEGO.md) · [🖼️ Capturas](#capturas) · [🛠️ Instalación](#instalación)
 
 </div>
 
@@ -48,7 +48,7 @@ con deslizadores RGB y tener hasta **5 mascotas a la vez**, cada una con su prop
 
 El portable **no necesita instalación ni permisos de administrador**: se descarga, se
 ejecuta y ya está. La partida se guarda automáticamente en tu equipo (ver
-[¿Dónde se guarda la partida?](#-dónde-se-guarda-la-partida)).
+[¿Dónde se guarda la partida?](#dónde-se-guarda-la-partida)).
 
 > ⚠️ Windows puede mostrar el aviso *"Windows protegió tu PC"* porque el `.exe` no está
 > firmado digitalmente. Pulsa **Más información → Ejecutar de todas formas**.
@@ -121,7 +121,7 @@ Los accesorios comprados **se conservan aunque empieces de 0**.
 
 ---
 
-## 🖼️ Capturas
+## Capturas
 
 | Pantalla principal | Adopción |
 | --- | --- |
@@ -157,7 +157,7 @@ Los accesorios comprados **se conservan aunque empieces de 0**.
 
 ---
 
-## 🛠️ Instalación
+## Instalación
 
 ### Opción A · Usar el portable (lo más fácil)
 1. Descarga [Rani-gotchi-lite-portable-1.0.0.exe](https://github.com/dantesj2004-blip/rani-gotchi-lite/releases/latest/download/Rani-gotchi-lite-portable-1.0.0.exe).
@@ -208,7 +208,7 @@ También puedes generar solo la carpeta desempaquetada con `npm run build:dir`.
 
 ---
 
-## 💾 ¿Dónde se guarda la partida?
+## ¿Dónde se guarda la partida?
 
 La partida se guarda sola después de cada acción y cada segundo de reloj, en:
 
