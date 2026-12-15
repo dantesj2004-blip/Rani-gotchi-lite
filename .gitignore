@@ -1,0 +1,23 @@
+# Dependencias
+node_modules/
+
+# Compilados de electron-builder
+dist/
+release/
+out/
+
+# Registros
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Sistema / editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Partidas locales (por si se guardan junto al proyecto)
+partida.json

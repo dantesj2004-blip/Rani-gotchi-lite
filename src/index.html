@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<!--
+  index.html  ·  🤖 CON IA (diseño) — la estructura de la pantalla (ventana 480x480)
+  Los ids (#nombre, #rana...) los usan los .js; las clases las usa estilos.css.
+  Hay una pantalla principal y 7 "pantallas" que se superponen (class="pantalla"):
+  adopción, muerte, comida, piedra-papel-tijera, pesca (solo el pelícano), registro y tienda.
+  Solo se ve una a la vez.
+-->
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'">
+  <title>Rani-gotchi lite</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<div id="juego">
+
+  <!-- ================= PANTALLA PRINCIPAL ================= -->
+  <header class="cabecera">
+    <div class="cabecera__nombre">
+      <button class="btn-mascotas" id="btn-mascotas" type="button" aria-haspopup="menu" aria-expanded="false" title="Cambiar de mascota">
+        <span class="cabecera__titulo" id="nombre">Rani</span><span class="btn-mascotas__flecha" aria-hidden="true">▾</span>
+      </button>
+      <button class="btn-icono" id="btn-renombrar" title="Cambiar nombre" aria-label="Cambiar nombre">✏️</button>
+      <form id="form-renombrar" hidden>
+        <input id="input-renombrar" type="text" maxlength="16" autocomplete="off" spellcheck="false" aria-label="Nuevo nombre">
+        <button class="btn-mini" type="submit">OK</button>
+      </form>
+    </div>
+    <span class="chip" id="chip-dias">0 días</span>
+    <span class="chip chip--monedas"><img src="assets/comida/moneda.svg" alt="" width="16" height="16"><span id="monedas">0</span></span>
+  </header>
+
+  <!-- Desplegable de mascotas: se abre al pulsar el nombre (lo rellena mascotas.js) -->
+  <div class="menu-mascotas" id="menu-mascotas" role="menu" hidden></div>
+
+  <section class="escenario" id="escenario">
+    <span class="chip escenario__animo" id="chip-animo">Contenta</span>
+    <span class="globo-zzz" id="globo-zzz" hidden>Zzz</span>
+    <button class="rana" id="btn-rana" aria-label="Acariciar a la rana"><img id="rana" alt="Rana" width="150"></button>
+    <p class="mensaje" id="mensaje" aria-live="polite"></p>
+  </section>
+
+  <section class="barras" id="barras">
+    <div class="barra" data-stat="felicidad"><div class="barra__fila"><img src="assets/iconos/dot-felicidad.svg" alt="" width="7" height="7"><span>Felicidad</span><b class="barra__valor">100%</b></div><div class="barra__pista"><div class="barra__relleno"></div></div></div>
+    <div class="barra" data-stat="hambre"><div class="barra__fila"><img src="assets/iconos/dot-hambre.svg" alt="" width="7" height="7"><span>Hambre</span><b class="barra__valor">0%</b></div><div class="barra__pista"><div class="barra__relleno"></div></div></div>
+    <div class="barra" data-stat="energia"><div class="barra__fila"><img src="assets/iconos/dot-energia.svg" alt="" width="7" height="7"><span>Energía</span><b class="barra__valor">100%</b></div><div class="barra__pista"><div class="barra__relleno"></div></div></div>
+    <div class="barra" data-stat="suciedad"><div class="barra__fila"><img src="assets/iconos/dot-suciedad.svg" alt="" width="7" height="7"><span>Suciedad</span><b class="barra__valor">0%</b></div><div class="barra__pista"><div class="barra__relleno"></div></div></div>
+  </section>
+
+  <p class="aviso" id="aviso"></p>
+
+  <nav class="acciones">
+    <button class="btn-accion" data-accion="alimentar"><img src="assets/iconos/alimentar.svg" alt="" width="24" height="24"><span>Alimentar</span></button>
+    <button class="btn-accion" data-accion="jugar"><img id="img-jugar" src="assets/iconos/jugar.svg" alt="" width="24" height="24"><span id="txt-jugar">Jugar</span></button>
+    <button class="btn-accion" data-accion="dormir" id="btn-dormir"><img src="assets/iconos/dormir.svg" alt="" width="24" height="24"><span id="txt-dormir">Dormir</span></button>
+    <button class="btn-accion" data-accion="limpiar"><img src="assets/iconos/limpiar.svg" alt="" width="24" height="24"><span>Limpiar</span></button>
+    <button class="btn-accion" data-accion="logros"><img src="assets/iconos/tienda.png" alt="" width="24" height="24"><span>Tienda</span></button>
+    <button class="btn-accion" data-accion="registro"><img src="assets/iconos/historial.svg" alt="" width="24" height="24"><span>Registro</span></button>
+  </nav>
+
+  <!-- ================= PANTALLA: ADOPCIÓN (nombre + color RGB) ================= -->
+  <section class="pantalla" data-pantalla="adopcion" hidden>
+    <form class="adopcion" id="form-adopcion" autocomplete="off">
+      <h2>Adopta a tu mascota</h2>
+      <p class="texto-suave" id="adopcion-texto">Elige su nombre y su color.</p>
+      <div class="especies" id="adopcion-especies" role="radiogroup" aria-label="Mascota"></div>
+      <input id="adopcion-nombre" type="text" maxlength="16" placeholder="Rani" spellcheck="false" aria-label="Nombre">
+
+      <div class="rgb">
+        <label class="rgb__fila rgb__fila--r">R <input type="range" min="0" max="255" value="142" id="rgb-r"><output id="rgb-r-v">142</output></label>
+        <label class="rgb__fila rgb__fila--g">G <input type="range" min="0" max="255" value="195" id="rgb-g"><output id="rgb-g-v">195</output></label>
+        <label class="rgb__fila rgb__fila--b">B <input type="range" min="0" max="255" value="125" id="rgb-b"><output id="rgb-b-v">125</output></label>
+        <span class="rgb__hex" id="rgb-hex">#8ec37d</span>
+      </div>
+
+      <p class="error" id="adopcion-error" aria-live="polite"></p>
+      <div class="botonera">
+        <button class="btn-secundario" type="button" id="adopcion-cancelar" hidden>Volver</button>
+        <button class="btn-principal" type="submit">Adoptar</button>
+      </div>
+    </form>
+  </section>
+
+  <!-- ================= PANTALLA: MUERTE ================= -->
+  <section class="pantalla" data-pantalla="muerte" hidden>
+    <div class="muerte">
+      <img id="muerte-rana" class="rana-muerta" alt="Rana muerta" width="130">
+      <h2 id="muerte-titulo">Ha muerto</h2>
+      <p class="texto-suave" id="muerte-texto"></p>
+      <p class="error" id="muerte-error" aria-live="polite"></p>
+      <button class="btn-principal" id="btn-revivir">Revivir (1000 monedas)</button>
+      <button class="btn-secundario" id="btn-nueva">Empezar de 0 con otra rana</button>
+      <button class="btn-enlace" id="btn-ver-registro">Ver registro de ranas</button>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: COMIDA ================= -->
+  <section class="pantalla" data-pantalla="comida" hidden>
+    <div class="panel">
+      <div class="panel__cabecera"><h2>Elige un bocado</h2><button class="btn-cerrar" data-cerrar aria-label="Cerrar"><img src="assets/iconos/cerrar.svg" alt="" width="16" height="16"></button></div>
+      <div class="comidas" id="comidas"></div>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: PIEDRA, PAPEL O TIJERA ================= -->
+  <section class="pantalla" data-pantalla="ppt" hidden>
+    <div class="panel">
+      <div class="panel__cabecera"><h2>Piedra, papel o tijera</h2><button class="btn-cerrar" data-cerrar aria-label="Cerrar"><img src="assets/iconos/cerrar.svg" alt="" width="16" height="16"></button></div>
+      <div class="ppt__marcador" id="ppt-marcador"></div>
+      <div class="barra" data-stat="energia"><div class="barra__fila"><img src="assets/iconos/dot-energia.svg" alt="" width="7" height="7"><span>Energía</span><b class="barra__valor">100%</b></div><div class="barra__pista"><div class="barra__relleno"></div></div></div>
+      <div class="ppt__duelo" id="ppt-duelo">¡Elige tu jugada!</div>
+      <p class="ppt__resultado" id="ppt-resultado" aria-live="polite"></p>
+      <div class="ppt__opciones" id="ppt-opciones"></div>
+      <p class="texto-suave" id="ppt-ayuda"></p>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: PESCA (solo el pelícano) =================
+       Tres pestañas: Pescar (el minijuego), Cubo (peces guardados) y Diario (peces descubiertos).
+       Lo rellena y controla pesca.js; el aspecto está en estilos.css (secciones "Pesca"). -->
+  <section class="pantalla" data-pantalla="pesca" hidden>
+    <div class="panel panel--pesca">
+      <div class="panel__cabecera"><h2>Pesca</h2><span class="chip chip--monedas"><img src="assets/comida/moneda.svg" alt="" width="16" height="16"><span id="pesca-monedas">0</span></span><button class="btn-cerrar" data-cerrar aria-label="Cerrar"><img src="assets/iconos/cerrar.svg" alt="" width="16" height="16"></button></div>
+
+      <div class="pesca__tabs" role="tablist">
+        <button class="pesca__tab is-activa" role="tab" type="button" data-tab="pescar">🎣 Pescar</button>
+        <button class="pesca__tab" role="tab" type="button" data-tab="cubo">🪣 Cubo <small id="pesca-cubo-n">0/6</small></button>
+        <button class="pesca__tab" role="tab" type="button" data-tab="diario">📖 Diario <small id="pesca-diario-n">0/0</small></button>
+      </div>
+
+      <div class="barras pesca__barras">
+        <div class="barra" data-stat="energia"><div class="barra__fila"><img src="assets/iconos/dot-energia.svg" alt="" width="7" height="7"><span>Energía</span><b class="barra__valor">100%</b></div><div class="barra__pista"><div class="barra__relleno"></div></div></div>
+        <div class="barra" data-stat="hambre"><div class="barra__fila"><img src="assets/iconos/dot-hambre.svg" alt="" width="7" height="7"><span>Hambre</span><b class="barra__valor">0%</b></div><div class="barra__pista"><div class="barra__relleno"></div></div></div>
+      </div>
+
+      <!-- Pestaña PESCAR -->
+      <div class="pesca__vista" data-vista="pescar">
+        <div class="pesca__zonas" id="pesca-zonas" role="radiogroup" aria-label="Zona de pesca"></div>
+        <div class="pesca__escena" id="pesca-escena" data-momento="dia" data-fase="listo">
+          <svg class="pesca__mar" viewBox="0 0 408 156" preserveAspectRatio="none" aria-hidden="true">
+            <rect class="mar__cielo" width="408" height="84"/>
+            <circle class="mar__astro" cx="338" cy="28" r="11"/>
+            <g class="mar__estrellas"><circle cx="40" cy="16" r="1.2"/><circle cx="120" cy="30" r="1"/><circle cx="196" cy="12" r="1.4"/><circle cx="262" cy="34" r="1"/><circle cx="296" cy="14" r="1.2"/><circle cx="380" cy="52" r="1"/><circle cx="160" cy="54" r="1"/></g>
+            <rect class="mar__agua" y="84" width="408" height="72"/>
+            <g class="mar__olas"><path d="M120 100h22M250 112h30M330 96h20M170 130h26M300 138h24M60 142h22"/></g>
+            <rect class="mar__muelle" x="0" y="106" width="104" height="8" rx="2"/>
+            <rect class="mar__muelle-poste" x="14" y="114" width="6" height="30"/><rect class="mar__muelle-poste" x="84" y="114" width="6" height="30"/>
+            <line class="mar__cana" x1="58" y1="92" x2="112" y2="46"/>
+            <path class="pesca__linea" id="pesca-linea" d="M112 46Q170 52 230 96"/>
+            <g id="pesca-boya" transform="translate(230 96)"><g class="boya__flota"><circle r="5" class="boya__abajo"/><path class="boya__arriba" d="M-5 0A5 5 0 0 1 5 0Z"/></g></g>
+          </svg>
+          <img class="pesca__pelicano" id="pesca-pelicano" alt="Pelícano" width="74">
+          <div class="pesca__dial" id="pesca-dial" hidden>
+            <svg viewBox="0 0 120 120" width="124" height="124" role="img" aria-label="Dial de tensión: pulsa cuando la aguja esté en la zona verde">
+              <circle class="dial__fondo" cx="60" cy="60" r="58"/>
+              <circle class="dial__pista" cx="60" cy="60" r="46"/>
+              <circle class="dial__zona" id="dial-zona" cx="60" cy="60" r="46"/>
+              <g id="dial-aguja"><line class="dial__aguja" x1="60" y1="60" x2="108" y2="60"/><circle class="dial__eje" cx="60" cy="60" r="5"/></g>
+              <text class="dial__texto" id="dial-texto" x="60" y="88" text-anchor="middle">1/1</text>
+            </svg>
+          </div>
+          <div class="pesca__captura" id="pesca-captura" hidden>
+            <img class="captura__img" id="captura-img" alt="">
+            <div class="captura__nombre"><strong id="captura-nombre">Sardina</strong><span class="captura__etiqueta" id="captura-etiqueta" hidden>¡Nuevo!</span></div>
+            <small id="captura-datos"></small>
+            <div class="captura__botones">
+              <button class="btn-mini" type="button" id="captura-comer">🍽 Comer</button>
+              <button class="btn-mini btn-mini--oro" type="button" id="captura-vender">💰 Vender</button>
+              <button class="btn-mini btn-mini--gris" type="button" id="captura-guardar">🪣 Guardar</button>
+              <button class="btn-mini btn-mini--gris" type="button" id="captura-soltar">Soltar</button>
+            </div>
+          </div>
+        </div>
+        <p class="pesca__estado" id="pesca-estado" aria-live="polite"></p>
+        <button class="btn-principal pesca__accion" id="pesca-accion" type="button">Lanzar caña</button>
+      </div>
+
+      <!-- Pestaña CUBO -->
+      <div class="pesca__vista" data-vista="cubo" hidden>
+        <p class="texto-suave" id="cubo-resumen"></p>
+        <div class="cubo" id="cubo-lista"></div>
+        <button class="btn-secundario" type="button" id="cubo-vender-todo">Vender todo</button>
+      </div>
+
+      <!-- Pestaña DIARIO -->
+      <div class="pesca__vista" data-vista="diario" hidden>
+        <p class="texto-suave diario__detalle" id="diario-detalle"></p>
+        <div class="diario" id="diario-lista"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: REGISTRO DE RANAS MUERTAS ================= -->
+  <section class="pantalla" data-pantalla="registro" hidden>
+    <div class="panel">
+      <div class="panel__cabecera"><h2>Registro de ranas</h2><button class="btn-cerrar" data-cerrar aria-label="Cerrar"><img src="assets/iconos/cerrar.svg" alt="" width="16" height="16"></button></div>
+      <div class="registro" id="registro-lista"></div>
+    </div>
+  </section>
+
+  <!-- ================= PANTALLA: TIENDA (accesorios) ================= -->
+  <section class="pantalla" data-pantalla="logros" hidden>
+    <div class="panel">
+      <div class="panel__cabecera"><h2>Tienda</h2><span class="chip chip--monedas"><img src="assets/comida/moneda.svg" alt="" width="16" height="16"><span id="logros-monedas">0</span></span><button class="btn-cerrar" data-cerrar aria-label="Cerrar"><img src="assets/iconos/cerrar.svg" alt="" width="16" height="16"></button></div>
+      <p class="texto-suave" id="logros-resumen"></p>
+      <div class="logros" id="logros-lista"></div>
+    </div>
+  </section>
+
+</div>
+<script type="module" src="scripts/app.js"></script>
+</body>
+</html>

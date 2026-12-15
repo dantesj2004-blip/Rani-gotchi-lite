@@ -1,0 +1,68 @@
+{
+  "name": "rani-gotchi-lite",
+  "productName": "Rani-gotchi lite",
+  "version": "1.0.0",
+  "description": "Rani-gotchi lite: tamagotchi de escritorio con Electron (proyecto para DAM)",
+  "main": "main.js",
+  "author": {
+    "name": "Dante",
+    "email": "dante.s.j.2004@gmail.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dantesj2004-blip/rani-gotchi-lite.git"
+  },
+  "homepage": "https://github.com/dantesj2004-blip/rani-gotchi-lite#readme",
+  "bugs": {
+    "url": "https://github.com/dantesj2004-blip/rani-gotchi-lite/issues"
+  },
+  "keywords": [
+    "tamagotchi",
+    "electron",
+    "juego",
+    "pixel-art",
+    "pesca",
+    "mascota-virtual",
+    "dam"
+  ],
+  "scripts": {
+    "start": "electron .",
+    "build:portable": "electron-builder --win portable",
+    "build:dir": "electron-builder --dir"
+  },
+  "build": {
+    "appId": "com.dantesj.ranigotchilite",
+    "productName": "Rani-gotchi lite",
+    "copyright": "Copyright © 2026 Dante",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "build/icon.png",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "Rani-gotchi-lite-portable-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^45.7.0",
+    "electron-builder": "^26.18.0"
+  }
+}
